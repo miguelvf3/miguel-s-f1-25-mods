@@ -642,11 +642,12 @@ an F1 2027 season (Silly Season reads season 2027; player team 483) with 32 race
 `custom_track_list`, while the season event list holds 24 and no list of this addon has more. The career is stuck
 after round 2: weekend complete (7 of 7 sessions), but its calendar item is still running (days 28-31, id 12) and
 the next race weekend starts inside it (days 29-32, id 14), so every Continue loads the finished race again. The
-32 entries were already in the save in the oldest report. Likely cause (not proven, the logs have no event
-names): the 2027 rounds are copies of the 2026 ones dated on their 2027 Thursday, mostly a day before the 2026
-weekend of the same GP; another schedule component of the save has 16 entries, so 16 picked rounds probably loaded
-both copies each. The launcher's "each stored custom_track_list entry loads one event" guard looks like the fix
-for new saves. Reply drafted in `dist/F2-Revamp-reply-calendar-loop.md`.
+32 entries were already in the save in the oldest report. Cause (the comment in the launcher's
+`track_list_guard.cpp` describes it; not reproduced here): saves keep only the event id of each round, and before the
+guard each entry loaded every event with that id. The 2027 rounds are copies of the 2026 ones dated on their 2027 Thursday, mostly a day before the 2026
+weekend of the same GP; another schedule component of the save has 16 entries, so 16 picked rounds loaded
+both copies each. The launcher's "each stored custom_track_list entry loads one event" guard (13 Nov) fixes new
+saves. Reply drafted in `dist/F2-Revamp-reply-calendar-loop.md`.
 
 The addon now logs it, with launcher calls only: a `hooks::after` on `career.calendar.add_activity` notes the
 player's race weekends (type 0x0a) and logs two that start less than 4 days apart; `current_round()` after the
@@ -672,3 +673,16 @@ those too, they need a second binding request.
 
 Not run in game: built and unit tests pass against the 1.9.3 headers. The user will post it untested and
 friends will test, on Steam and the EA app.
+
+## 0.9.4: Portimao addon id (23 Dec)
+
+A player with Portimao on had the Portuguese GP option locked ("Off: needs mod.portimao on"). Per the Swofty
+Manager bot, Pajko's current addon is `pajko.portimao`. `needs` wants every addon it lists on (no either/or form in
+the docs up to launcher 1.13.x), so the id is replaced, not added: `needs`, `load_after`, README, `gen.py`. Data and
+DLL are the same as 0.9.3. Not checked: that `pajko.portimao` still fills the stock `portimao` slot.
+
+Same day, the bot's finding on Custom Calendar 1.1.0 (MajorPayne8779): it wrote native events (110, 115-119, 121...)
+over the 14 F2 rounds. The F2 championship's lists only hold our events (stat_id 137-150), so the season is empty and
+the game crashes at +0x240bacb. The fix belongs in Custom Calendar (keep a round's own event, or leave championships
+it doesn't know alone); the bot asked its author. Here it is a README known issue. No `conflicts` entry: it would
+stop Play for every career while both are on, and its addon id isn't known here.

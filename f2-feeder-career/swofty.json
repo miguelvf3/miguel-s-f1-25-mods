@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "miguelvf3.f2-revamp",
   "name": "F2 Revamp",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "author": "miguelvf3",
   "description": "A Driver Career that starts in the 2026 Formula 2 season: finish well to earn an F1 seat, while the best F2 drivers move up too. Its own tile and save slots; the stock 2026 career is unchanged.",
   "repository": "https://github.com/miguelvf3/miguel-s-f1-25-mods",
@@ -34,7 +34,7 @@
     }
   ],
   "load_after": [
-    "mod.portimao",
+    "pajko.portimao",
     "track.istanbul_park"
   ],
   "experimental_features": [
@@ -49,7 +49,7 @@
       "default": false,
       "binds": "db",
       "needs": [
-        "mod.portimao"
+        "pajko.portimao"
       ]
     },
     {

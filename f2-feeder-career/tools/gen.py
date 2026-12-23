@@ -115,7 +115,7 @@ F1_2027 = [("bahrain", "rw_bahrain_26", "March", 11), ("jeddah", "rw_jeddah_26",
 # Portugal and Turkey race on track addons, as optional rounds: F1 25 has neither circuit's files. `requires`
 # has no optional form and the Addon Browser refuses an addon it can't resolve (Portimao isn't there), so each
 # is a db setting named after the track, off by default: 22 rounds, up to 24 with both on.
-# mod.portimao (Pajko) fills the stock portimao slot (its data cloned from Zandvoort; without it a copy of
+# pajko.portimao (Pajko; mod.portimao before 0.9.4) fills the stock portimao slot (its data cloned from Zandvoort; without it a copy of
 # rw_portimao made a calendar round and no season weekend, 0.6.0), and track.istanbul_park (Apoc & RK)
 # adds istanbul_park cloned from Spa, so its race weekend is Spa's with the activity changed. A race
 # weekend's activity names a schedule.activities.activity_race_weekend row (the stock portimao one is
@@ -125,7 +125,7 @@ F1_2027 = [("bahrain", "rw_bahrain_26", "March", 11), ("jeddah", "rw_jeddah_26",
 F1_2027_ADDON_TRACKS = [("portimao", "rw_portimao", "June", 17, None),
                         ("istanbul_park", "rw_spa_francorchamps_26", "September", 30, "istanbul_park")]
 ACTIVITY_STAT = 814
-TRACK_ADDONS = {"portimao": "mod.portimao", "istanbul_park": "track.istanbul_park"}
+TRACK_ADDONS = {"portimao": "pajko.portimao", "istanbul_park": "track.istanbul_park"}
 F1_EVENT_STAT = EVENT_STAT + len(F2_2026_TRACKS)
 # The 16 and 10 race seasons: F1_2026_16 and F1_2026_10's tracks, Monaco for Zandvoort.
 F1_2027_16 = ["melbourne", "shanghai", "suzuka", "bahrain", "miami", "montreal", "austria", "silverstone",

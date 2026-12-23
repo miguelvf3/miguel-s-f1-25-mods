@@ -13566,11 +13566,25 @@
   },
   {
    "op": "add-row",
+   "table": "schedule.activities",
+   "from": "schedule.activities.activity_race_weekend[_metadata_=spa_francorchamps]",
+   "set": {
+    "_metadata_": "portimao26",
+    "track": "portimao26",
+    "stat_id": "815"
+   },
+   "when": {
+    "portimao": true
+   }
+  },
+  {
+   "op": "add-row",
    "table": "schedule.all_track_events",
-   "from": "schedule.all_track_events.fixed_event[_metadata_=rw_portimao]",
+   "from": "schedule.all_track_events.fixed_event[_metadata_=rw_spa_francorchamps_26]",
    "set": {
     "_metadata_": "rw_f1_portimao_27",
-    "stat_id": "173"
+    "stat_id": "173",
+    "activity": "portimao26"
    },
    "when": {
     "portimao": true
@@ -13615,7 +13629,7 @@
    "field": "date_time.hour",
    "create": true,
    "type": 0,
-   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_portimao].date_time.hour",
+   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_spa_francorchamps_26].date_time.hour",
    "when": {
     "portimao": true
    }
@@ -13626,7 +13640,7 @@
    "field": "date_time.minute",
    "create": true,
    "type": 0,
-   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_portimao].date_time.minute",
+   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_spa_francorchamps_26].date_time.minute",
    "when": {
     "portimao": true
    }
@@ -13637,7 +13651,7 @@
    "field": "date_time.second",
    "create": true,
    "type": 0,
-   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_portimao].date_time.second",
+   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_spa_francorchamps_26].date_time.second",
    "when": {
     "portimao": true
    }
@@ -13648,7 +13662,7 @@
    "field": "date_time.daylight_saving",
    "create": true,
    "type": 5,
-   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_portimao].date_time.daylight_saving",
+   "value_from": "schedule.all_track_events.fixed_event[_metadata_=rw_spa_francorchamps_26].date_time.daylight_saving",
    "when": {
     "portimao": true
    }

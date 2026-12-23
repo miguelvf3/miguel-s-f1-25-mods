@@ -685,4 +685,23 @@ Same day, the bot's finding on Custom Calendar 1.1.0 (MajorPayne8779): it wrote 
 over the 14 F2 rounds. The F2 championship's lists only hold our events (stat_id 137-150), so the season is empty and
 the game crashes at +0x240bacb. The fix belongs in Custom Calendar (keep a round's own event, or leave championships
 it doesn't know alone); the bot asked its author. Here it is a README known issue. No `conflicts` entry: it would
-stop Play for every career while both are on, and its addon id isn't known here.
+stop Play for every career while both are on. Its id is `majorpayne8779.progressive-season-screen`.
+
+Both ids checked in the Addon Browser catalogue the launcher cached on 23 Dec: `pajko.portimao` 1.0.5, by Pajko,
+published 19 Dec, is its only Portimao; `mod.portimao` isn't in it. Launcher 1.13.24 still binds our four names on
+Steam and EA 1.0.145, and the addon builds against its headers with the unit tests passing.
+
+`compat.platforms` stays `["steam"]` (the user's call). The published 0.9.3 shows "Not tested" in the Addon Browser: its
+catalogue entry has no platforms, as the zip uploaded was an earlier build than the one in `dist`.
+
+## 0.9.5: Portugal at portimao26 (23 Dec)
+
+The bot didn't approve 0.9.4: `pajko.portimao` adds a track called `portimao26`, while the round still copied
+`rw_portimao` (track `portimao`). The round `rw_f1_portimao_27` (stat_id 173, same as before) is now built like
+Istanbul Park's: Spa's 2026 weekend with activity `portimao26`, and a copy of Spa's race weekend activity for that
+track, stat_id 815. The track code comes from the bot, which read Pajko's files; we didn't open them. `mod.portimao`
+no longer works with the option.
+
+`registry.json` (new, launcher 1.6+) declares a `conflicts` entry on Custom Calendar <=1.1.0: a warning before Play
+that lets the player go on. The one in `swofty.json` would stop Play for every career and has no version range.
+Not run in game. The DLL is the same as 0.9.3's.

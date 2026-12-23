@@ -115,16 +115,14 @@ F1_2027 = [("bahrain", "rw_bahrain_26", "March", 11), ("jeddah", "rw_jeddah_26",
 # Portugal and Turkey race on track addons, as optional rounds: F1 25 has neither circuit's files. `requires`
 # has no optional form and the Addon Browser refuses an addon it can't resolve (Portimao isn't there), so each
 # is a db setting named after the track, off by default: 22 rounds, up to 24 with both on.
-# pajko.portimao (Pajko; mod.portimao before 0.9.4) fills the stock portimao slot (its data cloned from Zandvoort; without it a copy of
-# rw_portimao made a calendar round and no season weekend, 0.6.0), and track.istanbul_park (Apoc & RK)
-# adds istanbul_park cloned from Spa, so its race weekend is Spa's with the activity changed. A race
-# weekend's activity names a schedule.activities.activity_race_weekend row (the stock portimao one is
-# there; with no istanbul_park row the season left the round out, 0.7.0: 23 rounds), so this one copies
-# Spa's at a free activity stat_id (they're sparse: Madrid's is 813). Listed last so the other rounds keep
-# their stat_ids. (track, source race weekend, month, day, activity)
-F1_2027_ADDON_TRACKS = [("portimao", "rw_portimao", "June", 17, None),
-                        ("istanbul_park", "rw_spa_francorchamps_26", "September", 30, "istanbul_park")]
-ACTIVITY_STAT = 814
+# pajko.portimao (Pajko) adds the track portimao26, and track.istanbul_park (Apoc & RK) adds istanbul_park, so
+# their race weekends are Spa's with the activity changed. (Up to 0.9.3 Portugal was a copy of rw_portimao, for the
+# older mod.portimao, which filled the stock portimao slot.) A race weekend's activity names a
+# schedule.activities.activity_race_weekend row (with no istanbul_park row the season left the round out, 0.7.0:
+# 23 rounds), so each copies Spa's at a free activity stat_id (they're sparse: Madrid's is 813). Listed last so the
+# other rounds keep their stat_ids. (setting, source race weekend, month, day, the addon's track, activity stat_id)
+F1_2027_ADDON_TRACKS = [("portimao", "rw_spa_francorchamps_26", "June", 17, "portimao26", 815),
+                        ("istanbul_park", "rw_spa_francorchamps_26", "September", 30, "istanbul_park", 814)]
 TRACK_ADDONS = {"portimao": "pajko.portimao", "istanbul_park": "track.istanbul_park"}
 F1_EVENT_STAT = EVENT_STAT + len(F2_2026_TRACKS)
 # The 16 and 10 race seasons: F1_2026_16 and F1_2026_10's tracks, Monaco for Zandvoort.
@@ -322,14 +320,13 @@ def calendars():
         f1.append(f"rw_f1_{t}_27")
         race_weekend(f1[-1], src, F1_EVENT_STAT + k, (2026, month, day))
 
-    def addon_round(k, t, src, month, day, activity):
-        if activity:
-            add(acts, f"{acts}.activity_race_weekend[_metadata_=spa_francorchamps]", _metadata_=activity,
-                track=activity, stat_id=ACTIVITY_STAT)
+    def addon_round(k, t, src, month, day, activity, activity_stat):
+        add(acts, f"{acts}.activity_race_weekend[_metadata_=spa_francorchamps]", _metadata_=activity,
+            track=activity, stat_id=activity_stat)
         race_weekend(f"rw_f1_{t}_27", src, F1_EVENT_STAT + k, (2026, month, day), activity)
 
-    for k, (t, src, month, day, activity) in enumerate(F1_2027_ADDON_TRACKS, len(F1_2027)):
-        when({t: True}, lambda: addon_round(k, t, src, month, day, activity))
+    for k, (t, *spec) in enumerate(F1_2027_ADDON_TRACKS, len(F1_2027)):
+        when({t: True}, lambda: addon_round(k, t, *spec))
     add(TL, f"{TL}.track_event_list[_metadata_=F1_2026_full]", _metadata_=CAREERS[0]["f1_track_list"])
     sel = f"{TL}.track_event_list[_metadata_={CAREERS[0]['f1_track_list']}]"
     for i, e in enumerate(f1):

@@ -705,3 +705,18 @@ no longer works with the option.
 `registry.json` (new, launcher 1.6+) declares a `conflicts` entry on Custom Calendar <=1.1.0: a warning before Play
 that lets the player go on. The one in `swofty.json` would stop Play for every career and has no version range.
 Not run in game. The DLL is the same as 0.9.3's.
+
+## 0.9.6: the driver pools keep their row counts (28 Dec)
+
+The Swofty Manager bot found that 0.9.5 can hide drivers other addons add. Since 0.7.5 Tsolov's row in
+`f1_2025_driver_pool` and `f1_2026_driver_pool` went to the pool's last driver, and `_entrant_instancecount_` was set
+to 17 and 16. The game reads no row past the count, so drivers another addon had added at the end went missing, in
+every career.
+
+Now the counts aren't touched and his row goes to a driver the pool doesn't have: Frederik Rasmussen in 2025 (stock:
+2026 only) and Aiden Jackson in 2026 (stock: 2025 only). Both have an icon item in the `2025` unlock list, like every
+other pool driver. Jamie Chadwick and Kamui Kobayashi were left out because theirs is only in the `2024` list. Putting
+Tsolov back isn't an option: with `f2_2026` in our career list he would have two rows, and `set_seat` refuses that.
+
+Checked on the stock database (build 26566308): no driver twice in either pool, 18 and 17 rows, and rows added at the
+end stay readable. Not run in game: how the two show in the Icons tab of a career. The DLL is the same as 0.9.3's.

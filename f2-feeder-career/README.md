@@ -85,6 +85,7 @@ In your first F1 season the panel shows the rookie standings: you and the driver
 - The Custom Season screen's long season button reads "24 Races" (the game's own text); the list under it has this career's 22 to 24 rounds.
 - In F2 the career panel only opens with F8: F2 weekends have no laptop for the tab.
 - Ties on points can rank you one place off the game's standings in the offer popup.
+- While the addon is on, Tsolov isn't among the icon drivers of any career, as he races in F2. Frederik Rasmussen (2025) and Aiden Jackson (2026) take his place there.
 - A promoted driver can be missing from the Driver Rating Comparison (seems tied to the Iconic Edition driver icons).
 - Repeating F2 after a poor season isn't possible yet: the F2 championship runs one season.
 - With two saved careers of the same driver, Continue from the main menu uses the data of the one played last. Pick the save from the load list to be sure.

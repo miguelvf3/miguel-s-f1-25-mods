@@ -401,14 +401,14 @@ for c in CAREERS:
     career(c)
 # The driver pools (the Icons tab) name Tsolov, who races F2 2026 here. The game keeps every pool row in one
 # map and leaves those drivers out of the Driver Rating Comparison unless they're the player (0x1416da8e0), so
-# he never showed there. His row goes in the 2025 and 2026 pools, which every career shares: the pool's last
-# entrant takes it and the count drops by one.
-for pool, row, last, name, driver in (("f1_2025_driver_pool", 12, 18, "blakeley", "lucas_blakeley"),
-                                      ("f1_2026_driver_pool", 10, 17, "rasmussen", "frederik_rasmussen")):
+# he never showed there. In both pools, which every career shares, his row goes to a driver only the other pool has
+# (both have an icon item in the 2025 unlock list). The row counts stay as they are: a fixed count hides the
+# drivers other addons add at the end.
+for pool, row, name, driver in (("f1_2025_driver_pool", 12, "rasmussen", "frederik_rasmussen"),
+                                ("f1_2026_driver_pool", 10, "aiden_jackson", "aiden_jackson")):
     list_row = f"entrants.entrant_lists.entrant_list[_metadata_={pool}]"
     put(f"{list_row}.entrant_{row}", "_metadata_", name)
     put(f"{list_row}.entrant_{row}", "entrant_reference", driver)
-    put(list_row, "_entrant_instancecount_", last - 1)
 calendars()
 
 # Key names of the copied rows the launcher's key catalogue lacks (championship_setups and the like).

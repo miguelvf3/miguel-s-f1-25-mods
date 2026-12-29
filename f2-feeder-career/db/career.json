@@ -11192,37 +11192,25 @@
    "op": "set",
    "select": "entrants.entrant_lists.entrant_list[_metadata_=f1_2025_driver_pool].entrant_12",
    "field": "_metadata_",
-   "value": "blakeley"
+   "value": "rasmussen"
   },
   {
    "op": "set",
    "select": "entrants.entrant_lists.entrant_list[_metadata_=f1_2025_driver_pool].entrant_12",
    "field": "entrant_reference",
-   "value": "lucas_blakeley"
-  },
-  {
-   "op": "set",
-   "select": "entrants.entrant_lists.entrant_list[_metadata_=f1_2025_driver_pool]",
-   "field": "_entrant_instancecount_",
-   "value": "17"
+   "value": "frederik_rasmussen"
   },
   {
    "op": "set",
    "select": "entrants.entrant_lists.entrant_list[_metadata_=f1_2026_driver_pool].entrant_10",
    "field": "_metadata_",
-   "value": "rasmussen"
+   "value": "aiden_jackson"
   },
   {
    "op": "set",
    "select": "entrants.entrant_lists.entrant_list[_metadata_=f1_2026_driver_pool].entrant_10",
    "field": "entrant_reference",
-   "value": "frederik_rasmussen"
-  },
-  {
-   "op": "set",
-   "select": "entrants.entrant_lists.entrant_list[_metadata_=f1_2026_driver_pool]",
-   "field": "_entrant_instancecount_",
-   "value": "16"
+   "value": "aiden_jackson"
   },
   {
    "op": "add-row",
